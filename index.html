@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lotinha - Predicciones de Lotería con IA</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter for text, Outfit for headings -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-dark text-light">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-dark bg-transparent transition-navbar" id="mainNavbar">
+        <div class="container">
+            <!-- Logo -->
+            <a class="navbar-brand fw-bold text-accent font-outfit" href="#">
+                <i class="fa-solid fa-chart-line"></i> Lotinha
+            </a>
+            <!-- Mobile Toggle -->
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <!-- Navbar Links -->
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#inicio" data-i18n="nav_inicio">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#caracteristicas" data-i18n="nav_caracteristicas">Características</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#comofunciona" data-i18n="nav_comofunciona">¿Cómo Funciona?</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#ayuda" data-i18n="nav_ayuda">Ayuda</a>
+                    </li>
+                </ul>
+                <!-- Actions & Lang Select -->
+                <div class="d-flex flex-column flex-lg-row align-items-lg-center gap-3 mt-3 mt-lg-0">
+                    <select class="form-select form-select-sm bg-dark text-light border-secondary w-auto lang-selector" id="langSelect">
+                        <option value="es" selected>ES</option>
+                        <option value="pt">PT-BR</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <header id="inicio" class="hero-section d-flex align-items-center">
+            <div class="container text-center text-lg-start">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 mb-5 mb-lg-0 fade-in-up">
+                        <div class="badge bg-soft-accent text-accent rounded-pill px-3 py-2 mb-3">
+                            <i class="fa-solid fa-robot"></i> <span data-i18n="hero_badge">Impulsado por Inteligencia Artificial</span>
+                        </div>
+                        <h1 class="display-4 fw-bolder font-outfit mb-4">
+                            <span data-i18n="hero_title_1">Analiza y predice tus jugadas con</span> <span class="text-gradient" data-i18n="hero_title_2">Inteligencia Artificial</span>
+                        </h1>
+                        <p class="lead text-secondary-light mb-5" data-i18n="hero_desc">
+                            Lleva tu estrategia de lotería al siguiente nivel. Descubre patrones ocultos, analiza frecuencias y obtén sugerencias basadas en inferencia bayesiana.
+                        </p>
+                        <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center justify-content-lg-start">
+                            <a href="lotinha.apk" class="btn btn-accent rounded-pill px-5 py-3 fw-bold fs-5 shadow-accent text-dark d-inline-flex align-items-center justify-content-center" download>
+                                <i class="fa-brands fa-android fs-4 me-2"></i> <span data-i18n="hero_btn_download">Descargar App</span>
+                            </a>
+                            <a href="#caracteristicas" class="btn btn-outline-light rounded-pill px-5 py-3 fw-bold fs-5" data-i18n="hero_btn_more">Saber Más</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Hero Graphics / Dashboard Mockup -->
+                    <div class="col-lg-6 position-relative hero-graphics fade-in-right">
+                        <!-- Glassmorphism Panel Representing the App -->
+                        <div class="glass-panel p-4 rounded-4 shadow-lg position-relative z-1 mx-auto" style="max-width: 450px;">
+                            <div class="d-flex justify-content-between align-items-center mb-4 border-bottom border-secondary pb-3">
+                                <h5 class="m-0 font-outfit" data-i18n="mockup_title">Próximo Sorteo</h5>
+                                <span class="badge bg-success bg-opacity-25 text-success border border-success fw-bold">Score: 92%</span>
+                            </div>
+                            
+                            <div class="d-flex flex-wrap gap-2 mb-4 justify-content-center">
+                                <div class="lottery-ball hot" title="Hot">14</div>
+                                <div class="lottery-ball">23</div>
+                                <div class="lottery-ball hot" title="Hot">07</div>
+                                <div class="lottery-ball">41</div>
+                                <div class="lottery-ball cold" title="Cold">55</div>
+                                <div class="lottery-ball">03</div>
+                            </div>
+                            
+                            <div class="progress mb-2 bg-dark" style="height: 10px;">
+                                <div class="progress-bar bg-accent progress-bar-striped progress-bar-animated" role="progressbar" style="width: 92%" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                            <small class="text-secondary-light d-block text-center mt-2"><i class="fa-solid fa-chart-simple me-1"></i> <span data-i18n="mockup_prob">Probabilidad Bayesiana calculada</span></small>
+                        </div>
+                        
+                        <!-- Decorative Blobs -->
+                        <div class="blob blob-1"></div>
+                        <div class="blob blob-2"></div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sección de Características -->
+        <section id="caracteristicas" class="py-6 bg-darker">
+            <div class="container">
+                <div class="text-center mb-5 fade-in-up">
+                    <h2 class="fw-bold font-outfit mb-3" data-i18n="feat_section_title">Las mejores herramientas a tu favor</h2>
+                    <p class="text-secondary-light mx-auto" style="max-width: 650px;" data-i18n="feat_section_desc">Lotinha procesa miles de datos históricos para entregarte insights accionables de forma inmediata y sencilla.</p>
+                </div>
+                
+                <div class="row g-4">
+                    <!-- Feature 1: Estadísticas -->
+                    <div class="col-md-4 fade-in-up hover-lift">
+                        <div class="card bg-dark border-secondary h-100 p-4 rounded-4 shadow-sm feature-card">
+                            <div class="card-icon text-accent mb-4 fs-1">
+                                <i class="fa-solid fa-chart-pie"></i>
+                            </div>
+                            <h4 class="card-title font-outfit fw-semibold text-light" data-i18n="feat_1_title">Análisis Estadístico Avanzado</h4>
+                            <p class="card-text text-secondary-light mt-3" data-i18n="feat_1_desc">
+                                Identifica instantáneamente los números "calientes" y "fríos". Calcula el rezago de cada número y descubre los pares o combinaciones más frecuentes en el historial.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Feature 2: Bayes (Premium) -->
+                    <div class="col-md-4 fade-in-up hover-lift" style="animation-delay: 0.1s;">
+                        <div class="card bg-dark border-accent border-opacity-50 h-100 p-4 rounded-4 shadow-accent-sm feature-card position-relative overflow-hidden">
+                            <div class="ribbon text-dark">Pro</div>
+                            <div class="card-icon text-accent mb-4 fs-1">
+                                <i class="fa-solid fa-brain"></i>
+                            </div>
+                            <h4 class="card-title font-outfit fw-semibold text-light" data-i18n="feat_2_title">Inferencia Bayesiana</h4>
+                            <p class="card-text text-secondary-light mt-3" data-i18n="feat_2_desc">
+                                Nuestra IA genera combinaciones de 16 a 23 números utilizando modelos probabilísticos, asignando un <strong>Score de Confianza</strong> a cada sugerencia.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Feature 3: Dashboard -->
+                    <div class="col-md-4 fade-in-up hover-lift" style="animation-delay: 0.2s;">
+                        <div class="card bg-dark border-secondary h-100 p-4 rounded-4 shadow-sm feature-card">
+                            <div class="card-icon text-accent mb-4 fs-1">
+                                <i class="fa-solid fa-laptop-code"></i>
+                            </div>
+                            <h4 class="card-title font-outfit fw-semibold text-light" data-i18n="feat_3_title">Panel Intuitivo</h4>
+                            <p class="card-text text-secondary-light mt-3" data-i18n="feat_3_desc">
+                                Un Dashboard limpio, rápido y fácil de entender. Visualiza los últimos sorteos y gestiona tus estrategias sin complicaciones, desde cualquier dispositivo.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Cómo Funciona -->
+        <section id="comofunciona" class="py-6 position-relative bg-dark">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-5 mb-5 mb-lg-0 fade-in-left">
+                        <h2 class="fw-bold font-outfit mb-4" data-i18n="how_section_title">¿Cómo funciona?</h2>
+                        <p class="text-secondary-light mb-4 fs-5" data-i18n="how_section_desc">
+                            Comenzar a usar el poder de los datos a tu favor es cuestión de minutos. Sigue estos simples pasos para potenciar tu juego.
+                        </p>
+                        <a href="lotinha.apk" class="btn btn-outline-accent rounded-pill px-4 py-2 mt-2 d-inline-flex align-items-center" download>
+                            <i class="fa-brands fa-android fs-5 me-2"></i> <span data-i18n="how_btn_download">Descargar App</span>
+                        </a>
+                    </div>
+                    <div class="col-lg-6 offset-lg-1">
+                        <div class="timeline position-relative">
+                            <!-- Paso 1 -->
+                            <div class="timeline-step d-flex gap-4 mb-5 fade-in-right">
+                                <div class="step-number bg-accent text-dark rounded-circle d-flex align-items-center justify-content-center fw-bold shadow-accent fs-4">1</div>
+                                <div>
+                                    <h5 class="fw-bold text-light mb-2" data-i18n="step_1_title">Regístrate</h5>
+                                    <p class="text-secondary-light mb-0" data-i18n="step_1_desc">Crea tu cuenta de forma rápida y segura para acceder a tu panel personalizado y guardar tus preferencias de lotería.</p>
+                                </div>
+                            </div>
+                            <!-- Paso 2 -->
+                            <div class="timeline-step d-flex gap-4 mb-5 fade-in-right" style="animation-delay: 0.1s;">
+                                <div class="step-number bg-dark border border-accent text-accent rounded-circle d-flex align-items-center justify-content-center fw-bold fs-4">2</div>
+                                <div>
+                                    <h5 class="fw-bold text-light mb-2" data-i18n="step_2_title">Revisa el Comportamiento</h5>
+                                    <p class="text-secondary-light mb-0" data-i18n="step_2_desc">Analiza el historial de los sorteos. Observa cuáles son los números más frecuentes y los rezagados para armar tu estrategia.</p>
+                                </div>
+                            </div>
+                            <!-- Paso 3 -->
+                            <div class="timeline-step d-flex gap-4 fade-in-right" style="animation-delay: 0.2s;">
+                                <div class="step-number bg-dark border border-accent text-accent rounded-circle d-flex align-items-center justify-content-center fw-bold fs-4">3</div>
+                                <div>
+                                    <h5 class="fw-bold text-light mb-2" data-i18n="step_3_title">Obtén Predicciones con Score</h5>
+                                    <p class="text-secondary-light mb-0" data-i18n="step_3_desc">Utiliza nuestro motor de IA para generar combinaciones optimizadas (16-23 números) evaluadas con un nivel de confianza matemático.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer & Aviso Legal -->
+    <footer id="ayuda" class="bg-darker pt-5 border-top border-secondary">
+        <div class="container">
+            
+            <!-- Aviso Legal / Disclaimer -->
+            <div class="disclaimer-block bg-dark border border-secondary rounded-3 p-4 mb-5 mx-auto fade-in-up shadow-sm">
+                <div class="d-flex flex-column flex-md-row align-items-center gap-3 text-center text-md-start">
+                    <div class="text-warning fs-1"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <p class="mb-0 text-secondary-light small">
+                        <strong class="text-light" data-i18n="disc_note">Nota Importante:</strong> <span data-i18n="disc_desc">Las sugerencias estadísticas y combinaciones generadas por Lotinha <strong>no garantizan premios en la lotería</strong>. Este sistema es una herramienta de análisis matemático e inferencia probabilística diseñada exclusivamente con fines informativos y estratégicos. El juego debe ser responsable y para mayores de edad.</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="row mb-5">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <a class="navbar-brand fw-bold text-accent font-outfit fs-4 d-inline-block mb-3" href="#">
+                        <i class="fa-solid fa-chart-line"></i> Lotinha
+                    </a>
+                    <p class="text-secondary-light small pe-lg-4" data-i18n="foot_desc">El sistema avanzado de análisis estadístico y predicción con inteligencia artificial diseñado para maximizar tus estrategias.</p>
+                </div>
+                <div class="col-6 col-lg-2 mb-4 mb-lg-0">
+                    <h6 class="text-light fw-bold mb-3 font-outfit" data-i18n="foot_plat">Plataforma</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#inicio" class="text-secondary-light text-decoration-none footer-link" data-i18n="foot_plat_home">Inicio</a></li>
+                        <li class="mb-2"><a href="#caracteristicas" class="text-secondary-light text-decoration-none footer-link" data-i18n="foot_plat_feat">Características</a></li>
+                        <li class="mb-2"><a href="#" class="text-secondary-light text-decoration-none footer-link" data-i18n="foot_plat_price">Precios</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-2 mb-4 mb-lg-0">
+                    <h6 class="text-light fw-bold mb-3 font-outfit" data-i18n="foot_sup">Soporte</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-secondary-light text-decoration-none footer-link" data-i18n="foot_sup_faq">FAQ</a></li>
+                        <li class="mb-2"><a href="#" class="text-secondary-light text-decoration-none footer-link" data-i18n="foot_sup_contact">Contacto</a></li>
+                        <li class="mb-2"><a href="#" class="text-secondary-light text-decoration-none footer-link" data-i18n="foot_sup_terms">Términos</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <h6 class="text-light fw-bold mb-3 font-outfit" data-i18n="foot_follow">Síguenos</h6>
+                    <div class="d-flex justify-content-lg-end gap-3">
+                        <a href="#" class="text-secondary-light footer-icon fs-4 bg-dark rounded-circle p-2 d-inline-flex align-items-center justify-content-center" style="width: 45px; height: 45px;"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="text-secondary-light footer-icon fs-4 bg-dark rounded-circle p-2 d-inline-flex align-items-center justify-content-center" style="width: 45px; height: 45px;"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="text-secondary-light footer-icon fs-4 bg-dark rounded-circle p-2 d-inline-flex align-items-center justify-content-center" style="width: 45px; height: 45px;"><i class="fa-brands fa-facebook"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center py-4 border-top border-secondary">
+                <p class="text-secondary-light small mb-0" data-i18n="foot_copy">&copy; 2026 Lotinha. Todos los derechos reservados.</p>
+                <div class="mt-2 mt-md-0 text-secondary-light small">
+                    <span data-i18n="foot_made_1">Hecho con</span> <i class="fa-solid fa-heart text-danger mx-1"></i> <span data-i18n="foot_made_2">para analistas de lotería</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- jQuery 3.7.0 -->
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <!-- Bootstrap JS Bundle (incluye Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>

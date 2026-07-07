@@ -1,0 +1,368 @@
+/* ==========================================================================
+   Estilos Personalizados - Lotinha Landing Page
+   ========================================================================== */
+
+/* --- Variables de Color y Tema --- */
+:root {
+    --bg-darker: #090C15; /* Fondo principal oscuro profundo (Estilo Trading) */
+    --bg-dark: #111827;   /* Fondo secundario (tarjetas, contenedores) */
+    --accent: #00F0FF;    /* Acento Cyan Brillante / Neón */
+    --accent-glow: rgba(0, 240, 255, 0.4);
+    --secondary-light: #9CA3AF;
+    --text-light: #F9FAFB;
+    --border-color: #1F2937;
+    
+    /* Colores funcionales */
+    --hot-color: #EF4444; /* Rojo para números calientes */
+    --cold-color: #3B82F6; /* Azul para números fríos */
+}
+
+/* --- Estilos Base --- */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-darker);
+    color: var(--text-light);
+    overflow-x: hidden;
+}
+
+.font-outfit {
+    font-family: 'Outfit', sans-serif;
+}
+
+/* --- Clases Utilitarias (Extendiendo Bootstrap) --- */
+.bg-darker { background-color: var(--bg-darker) !important; }
+.bg-dark { background-color: var(--bg-dark) !important; }
+.text-accent { color: var(--accent) !important; }
+.bg-accent { background-color: var(--accent) !important; }
+.bg-soft-accent { background-color: rgba(0, 240, 255, 0.1); border: 1px solid rgba(0, 240, 255, 0.2); }
+.text-secondary-light { color: var(--secondary-light) !important; }
+.border-secondary { border-color: var(--border-color) !important; }
+.border-accent { border-color: var(--accent) !important; }
+
+.py-6 {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+}
+
+/* Gradiente para el texto del Hero */
+.text-gradient {
+    background: linear-gradient(90deg, #00F0FF 0%, #3B82F6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* --- Navegación (Navbar) --- */
+.transition-navbar {
+    transition: background-color 0.4s ease, padding 0.4s ease, backdrop-filter 0.4s ease;
+    padding: 1.5rem 0;
+}
+.navbar-scrolled {
+    background-color: rgba(9, 12, 21, 0.95) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+.nav-link {
+    color: var(--secondary-light) !important;
+    font-weight: 500;
+    transition: color 0.3s;
+    margin: 0 0.5rem;
+}
+.nav-link:hover, .nav-link.active {
+    color: var(--accent) !important;
+}
+
+.nav-link-hover {
+    transition: color 0.3s;
+}
+.nav-link-hover:hover {
+    color: var(--accent) !important;
+}
+
+.lang-selector {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.lang-selector:focus {
+    box-shadow: 0 0 0 0.25rem rgba(0, 240, 255, 0.25);
+    border-color: var(--accent);
+}
+
+/* --- Botones --- */
+.btn-accent {
+    background-color: var(--accent);
+    border: none;
+    transition: all 0.3s ease;
+}
+.btn-accent:hover {
+    background-color: #00d9e6;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px var(--accent-glow);
+}
+.shadow-accent {
+    box-shadow: 0 4px 15px var(--accent-glow);
+}
+.shadow-accent-sm {
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.15);
+}
+
+.btn-outline-accent {
+    border: 2px solid var(--accent);
+    color: var(--accent);
+    transition: all 0.3s ease;
+    background: transparent;
+}
+.btn-outline-accent:hover {
+    background-color: var(--accent);
+    color: #000;
+    box-shadow: 0 4px 15px var(--accent-glow);
+}
+
+/* --- Hero Section --- */
+.hero-section {
+    min-height: 100vh;
+    padding-top: 100px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Panel Glassmorphism (Simulación de la App) */
+.glass-panel {
+    background: rgba(17, 24, 39, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Bolas de Lotería */
+.lottery-ball {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background-color: #374151; /* Color base */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: white;
+    box-shadow: inset -3px -3px 6px rgba(0,0,0,0.4), 0 4px 6px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease;
+}
+.lottery-ball:hover {
+    transform: scale(1.15) translateY(-3px);
+}
+.lottery-ball.hot {
+    background-color: var(--hot-color);
+    box-shadow: inset -3px -3px 6px rgba(0,0,0,0.2), 0 0 10px rgba(239, 68, 68, 0.6);
+}
+.lottery-ball.cold {
+    background-color: var(--cold-color);
+    box-shadow: inset -3px -3px 6px rgba(0,0,0,0.2), 0 0 10px rgba(59, 130, 246, 0.6);
+}
+
+/* Gráficos de Fondo (Blobs) */
+.hero-graphics {
+    position: relative;
+}
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    z-index: 0;
+    opacity: 0.4;
+}
+.blob-1 {
+    width: 350px;
+    height: 350px;
+    background: var(--accent);
+    top: -80px;
+    right: -20px;
+    animation: float 7s ease-in-out infinite;
+}
+.blob-2 {
+    width: 250px;
+    height: 250px;
+    background: #4F46E5; /* Indigo */
+    bottom: -50px;
+    left: -20px;
+    animation: float 9s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-30px) scale(1.05); }
+    100% { transform: translateY(0px) scale(1); }
+}
+
+/* --- Sección de Características --- */
+.feature-card {
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s;
+    border: 1px solid var(--border-color);
+}
+.hover-lift:hover .feature-card {
+    transform: translateY(-12px);
+    border-color: var(--accent) !important;
+}
+.card-icon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 240, 255, 0.05);
+    border-radius: 14px;
+    border: 1px solid rgba(0, 240, 255, 0.1);
+}
+
+/* Etiqueta Pro para tarjeta Premium */
+.ribbon {
+    position: absolute;
+    top: 20px;
+    right: -35px;
+    background: var(--accent);
+    color: #000;
+    padding: 5px 40px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    transform: rotate(45deg);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    letter-spacing: 1px;
+}
+
+/* --- Línea de Tiempo (Cómo Funciona) --- */
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 23px; /* Centro del círculo */
+    top: 20px;
+    bottom: 20px;
+    width: 2px;
+    background: var(--border-color);
+    z-index: 0;
+}
+.timeline-step {
+    position: relative;
+    z-index: 1;
+}
+.step-number {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    z-index: 2;
+}
+
+/* --- Footer --- */
+.footer-link {
+    transition: color 0.3s;
+}
+.footer-link:hover {
+    color: var(--accent) !important;
+}
+.footer-icon {
+    transition: transform 0.3s, color 0.3s, background-color 0.3s;
+    border: 1px solid transparent;
+}
+.footer-icon:hover {
+    color: var(--accent) !important;
+    border-color: var(--accent);
+    background-color: rgba(0, 240, 255, 0.05) !important;
+    transform: translateY(-5px);
+}
+
+.disclaimer-block {
+    background: rgba(17, 24, 39, 0.5) !important;
+}
+
+/* --- Animaciones de Aparición (Controladas por jQuery) --- */
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+.fade-in-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+.fade-in-right {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+.visible {
+    opacity: 1 !important;
+    transform: translate(0) !important;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 991.98px) {
+    .navbar-collapse {
+        background-color: var(--bg-darker);
+        padding: 1rem;
+        border-radius: 0.5rem;
+        margin-top: 1rem;
+        border: 1px solid var(--border-color);
+    }
+    .hero-section {
+        padding-top: 120px;
+        text-align: center;
+    }
+    .timeline::before {
+        left: 23px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .py-6 {
+        padding-top: 4rem;
+        padding-bottom: 4rem;
+    }
+    h1.display-4 {
+        font-size: 2.5rem;
+    }
+    .blob-1 {
+        width: 250px;
+        height: 250px;
+        top: -40px;
+        right: -10px;
+    }
+    .blob-2 {
+        width: 200px;
+        height: 200px;
+        bottom: -30px;
+        left: -10px;
+    }
+    .hero-graphics .glass-panel {
+        margin-top: 2.5rem;
+        max-width: 100% !important;
+    }
+    .timeline::before {
+        left: 19px;
+    }
+    .step-number {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem !important;
+    }
+    .btn-accent, .btn-outline-light {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .disclaimer-block {
+        padding: 1.5rem !important;
+    }
+    .lottery-ball {
+        width: 38px;
+        height: 38px;
+        font-size: 1rem;
+    }
+}
