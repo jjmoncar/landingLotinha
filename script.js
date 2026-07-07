@@ -49,7 +49,12 @@ const translations = {
         foot_follow: "Síguenos",
         foot_copy: "&copy; 2026 Lotinha. Todos los derechos reservados.",
         foot_made_1: "Hecho con",
-        foot_made_2: "para analistas de lotería"
+        foot_made_2: "para analistas de lotería",
+        cta_megavirada_badge: "¡Juega a la Lotinha!",
+        cta_megavirada_title_1: "¿Aún no estás en ",
+        cta_megavirada_title_2: "Megavirada?",
+        cta_megavirada_desc: "Únete ahora a la plataforma oficial, juega a la Lotinha y aplica las predicciones de nuestra IA para multiplicar tus oportunidades. ¡No te quedes fuera!",
+        cta_megavirada_btn: "Suscribirse y Jugar"
     },
     pt: {
         nav_inicio: "Início",
@@ -95,7 +100,12 @@ const translations = {
         foot_follow: "Siga-nos",
         foot_copy: "&copy; 2026 Lotinha. Todos os direitos reservados.",
         foot_made_1: "Feito com",
-        foot_made_2: "para analistas de loteria"
+        foot_made_2: "para analistas de loteria",
+        cta_megavirada_badge: "Jogue na Lotinha!",
+        cta_megavirada_title_1: "Ainda não está na ",
+        cta_megavirada_title_2: "Megavirada?",
+        cta_megavirada_desc: "Junte-se agora à plataforma oficial, jogue na Lotinha e aplique as previsões da nossa IA para multiplicar suas oportunidades. Não fique de fora!",
+        cta_megavirada_btn: "Inscrever-se e Jogar"
     }
 };
 
